@@ -1,0 +1,66 @@
+package logica;
+
+import java.awt.*;
+
+/**
+ * Esta clase representa a las entidades que están vivas, es decir que son personajes, enemigos, etc. y que tienen la capacidad de moverse.
+ */
+public abstract class EntidadViva extends Entidad {
+
+    protected EntidadViva(Point position, Dimension dimension){
+        super(position, dimension);
+    }
+
+    final int GRAVITY_ACEL = 2,
+              RUN_ACEL = 3,
+              JUMP_VEL = 25,
+              MAX_VEL_X = 10;
+
+    AccionDeMovimiento accionX = AccionDeMovimiento.ESTATICO,
+                       accionY = AccionDeMovimiento.ESTATICO;
+
+    int acelX = 0, acelY = 0;
+    int velX = 0, velY = 0;
+
+    public void setAccionDeMovimientoEnX(AccionDeMovimiento accion) {
+        if (accion == AccionDeMovimiento.ESTATICO && accionY == AccionDeMovimiento.CAIDA)
+            return;
+        accionX = accion;
+    }
+
+    public void setAccionDeMovimientoEnY(AccionDeMovimiento accion) {
+        //Si intenta saltar pero esta cayendo retorna sin saltar
+        if (accion == AccionDeMovimiento.SALTO && accionY == AccionDeMovimiento.CAIDA)
+            return;
+        accionY = accion;
+    }
+
+    public void actualizar(){
+        switch (accionX){
+            case IZQUIERDA -> acelX = -RUN_ACEL;
+            case DERECHA -> acelX = RUN_ACEL;
+            default -> {
+                acelX = 0;
+                velX = 0;
+            }
+        }
+
+        switch (accionY){
+            case SALTO -> {
+                velY = -JUMP_VEL;
+                acelY = GRAVITY_ACEL;
+                accionY = AccionDeMovimiento.CAIDA;
+            }
+            case CAIDA -> {
+                //Habria que chequear si hay piso abajo.
+            }
+            default -> acelY = 0;
+        }
+
+        velX = acelX > 0 ? Math.min(velX + acelX, MAX_VEL_X) : Math.max(velX + acelX, -MAX_VEL_X);
+        velY += acelY;
+        translate(velX, velY);
+
+    }
+
+}
