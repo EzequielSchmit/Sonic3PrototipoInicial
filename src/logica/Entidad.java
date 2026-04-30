@@ -48,7 +48,9 @@ public abstract class Entidad implements Colisionable {
         return entidadAtravesable;
     }
 
-    public abstract void actualizar();
+    public abstract void actualizarX();
+
+    public abstract void actualizarY();
 
     public abstract String getNombreIcono();
 

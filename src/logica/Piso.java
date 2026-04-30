@@ -16,7 +16,12 @@ public class Piso extends Estructura {
     }
 
     @Override
-    public void actualizar() {
+    public void actualizarX() {
+
+    }
+
+    @Override
+    public void actualizarY() {
 
     }
 

@@ -33,25 +33,37 @@ public class Nivel {
     }
 
     public void actualizar() {
-        for (Entidad entidadNoViva : entidadesNoVivas) {
-            entidadNoViva.actualizar();
-        }
         List<Entidad> entidadesConLasQueChocar = new ArrayList<>();
         for (Entidad e : entidades)
             entidadesConLasQueChocar.add(e);
 
         for (EntidadViva entidadViva : entidadesVivas){
             entidadesConLasQueChocar.remove(entidadViva);
-//            Entidad copiaAntesDeActualizar = entidad.clone();
-            Rectangle hitBoxAntesDeActualizar = new Rectangle(entidadViva.hitBox);
-            entidadViva.actualizar();
-            Entidad entidadChocada = gestorDeColisiones.getEntidadChocada(entidadViva, entidadesConLasQueChocar);
-            boolean pudoAtravesarLoQueChoco = entidadChocada == null;
+
+            entidadViva.actualizarY();
+            Entidad entidadChocadaEnY = gestorDeColisiones.getEntidadChocada(entidadViva, entidadesConLasQueChocar);
+            boolean pudoAtravesarLoQueChoco = entidadChocadaEnY == null;
+            int velY = entidadViva.getVelocity().y;
             if (!pudoAtravesarLoQueChoco){
-                Rectangle hitBoxDeEntidadChocada = entidadChocada.getHitBox();
-                Rectangle hitBoxMasCercaDeEntidadChocada = gestorDeColisiones.getHitBoxMasCercaDeEntidadChocada(hitBoxAntesDeActualizar, entidadViva.getHitBox(), hitBoxDeEntidadChocada);
-                entidadViva.setPosition(hitBoxMasCercaDeEntidadChocada.x, hitBoxMasCercaDeEntidadChocada.y);
-//                entidadViva.setPosition(hitBoxAntesDeActualizar.x, hitBoxAntesDeActualizar.y);
+                if (velY > 0) {
+                    entidadViva.setPosition(entidadViva.getPosition().x, entidadChocadaEnY.getPosition().y - entidadViva.getDimension().height);
+                } else if (velY < 0){
+                    entidadViva.setPosition(entidadViva.getPosition().x,entidadChocadaEnY.getPosition().y + entidadChocadaEnY.getDimension().height);
+                }
+                entidadViva.setVelocity(entidadViva.getVelocity().x, 0);
+            }
+
+            entidadViva.actualizarX();
+            Entidad entidadChocadaEnX = gestorDeColisiones.getEntidadChocada(entidadViva, entidadesConLasQueChocar);
+            pudoAtravesarLoQueChoco = entidadChocadaEnX == null;
+            int velX = entidadViva.getVelocity().x;
+            if (!pudoAtravesarLoQueChoco){
+                if (velX > 0){
+                    entidadViva.setPosition(entidadChocadaEnX.getPosition().x - entidadViva.getDimension().width, entidadViva.getPosition().y);
+                } else if (velX < 0) {
+                    entidadViva.setPosition(entidadChocadaEnX.getPosition().x + entidadChocadaEnX.getDimension().width, entidadViva.getPosition().y);
+                }
+                entidadViva.setVelocity(0,entidadViva.getVelocity().y);
             }
 
         }

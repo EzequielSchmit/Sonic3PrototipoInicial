@@ -56,7 +56,7 @@ public abstract class EntidadViva extends Entidad {
         accionY = accion;
     }
 
-    public void actualizar(){
+    public void actualizarX(){
         switch (accionX){
             case IZQUIERDA -> acelX = -RUN_ACEL;
             case DERECHA -> acelX = RUN_ACEL;
@@ -65,6 +65,13 @@ public abstract class EntidadViva extends Entidad {
                 velX = 0;
             }
         }
+
+        velX = acelX > 0 ? Math.min(velX + acelX, MAX_VEL_X) : Math.max(velX + acelX, -MAX_VEL_X);
+        translate(velX, 0);
+    }
+
+    @Override
+    public void actualizarY() {
 
         switch (accionY){
             case SALTO -> {
@@ -81,10 +88,7 @@ public abstract class EntidadViva extends Entidad {
             }
         }
 
-        velX = acelX > 0 ? Math.min(velX + acelX, MAX_VEL_X) : Math.max(velX + acelX, -MAX_VEL_X);
         velY += acelY;
-        translate(velX, velY);
-
+        translate(0, velY);
     }
-
 }
