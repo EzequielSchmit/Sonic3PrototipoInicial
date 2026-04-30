@@ -3,24 +3,45 @@ package logica;
 import java.awt.*;
 
 /**
- * Esta clase representa a las entidades que están vivas, es decir que son personajes, enemigos, etc. y que tienen la capacidad de moverse.
+ * Esta clase representa a las entidades que están vivas, es decir que son personajes,
+ * enemigos, etc., que tienen la capacidad de moverse, y les afecta la gravedad.
  */
+
 public abstract class EntidadViva extends Entidad {
 
-    protected EntidadViva(Point position, Dimension dimension){
-        super(position, dimension);
-    }
 
     final int GRAVITY_ACEL = 2,
               RUN_ACEL = 3,
               JUMP_VEL = 25,
               MAX_VEL_X = 10;
 
-    AccionDeMovimiento accionX = AccionDeMovimiento.ESTATICO,
-                       accionY = AccionDeMovimiento.ESTATICO;
+    protected AccionDeMovimiento accionX = AccionDeMovimiento.ESTATICO,
+                                 accionY = AccionDeMovimiento.ESTATICO;
 
-    int acelX = 0, acelY = 0;
-    int velX = 0, velY = 0;
+    protected int acelX = 0, acelY = 0;
+    protected int velX = 0, velY = 0;
+
+    protected EntidadViva(Point position, Dimension dimension){
+        super(position, dimension, true);
+    }
+
+    public Point getVelocity(){
+        return new Point(velX, velY);
+    }
+
+    public void setVelocity(int velX, int velY){
+        this.velX = velX;
+        this.velY = velY;
+    }
+
+    public Point getAcceleration(){
+        return new Point(acelX, acelY);
+    }
+
+    public void setAcceleration(int acelX, int acelY){
+        this.acelX = acelX;
+        this.acelY = acelY;
+    }
 
     public void setAccionDeMovimientoEnX(AccionDeMovimiento accion) {
         if (accion == AccionDeMovimiento.ESTATICO && accionY == AccionDeMovimiento.CAIDA)
@@ -54,7 +75,10 @@ public abstract class EntidadViva extends Entidad {
             case CAIDA -> {
                 //Habria que chequear si hay piso abajo.
             }
-            default -> acelY = 0;
+            default -> {
+                acelY = 0;
+                accionX = AccionDeMovimiento.ESTATICO;
+            }
         }
 
         velX = acelX > 0 ? Math.min(velX + acelX, MAX_VEL_X) : Math.max(velX + acelX, -MAX_VEL_X);

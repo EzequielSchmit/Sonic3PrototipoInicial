@@ -7,12 +7,8 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
 
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
 
     Nivel nivel = new Nivel();
     Ventana ventana = new Ventana(nivel);
@@ -36,6 +32,7 @@ void main() {
 
         @Override
         public void keyReleased(KeyEvent e) {
+            //para evitar bug de apretar multiples teclas a la vez y ejecutar cuando se suelta una tecla que no es la ultima que se apretó.
             if (e.getKeyCode() == lastKeyPressed){
                 sonic.setAccionDeMovimientoEnX(AccionDeMovimiento.ESTATICO);
             }

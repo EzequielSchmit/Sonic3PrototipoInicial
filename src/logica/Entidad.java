@@ -1,45 +1,56 @@
 package logica;
 
 import grafica.Sprite;
+import logica.colisiones.Colisionable;
 
 import java.awt.*;
 
-public abstract class Entidad {
+public abstract class Entidad implements Colisionable {
 
-    protected Point position;
-    protected Dimension dimension;
 
-    protected Entidad(Point position, Dimension dimension){
-        this.dimension = new Dimension(dimension);
-        this.position = new Point(position);
+    protected Rectangle hitBox;
+    protected boolean entidadAtravesable = false;
+
+    protected Entidad(Point position, Dimension dimension, boolean entidadAtravesable) {
+        this.hitBox = new Rectangle(position, dimension);
+        this.entidadAtravesable = entidadAtravesable;
     }
 
-    protected Entidad(){
-        this(new Point(0,0), new Dimension(0,0));
+    protected Entidad() {
+        this(new Point(0, 0), new Dimension(0, 0), false);
     }
 
     public Dimension getDimension() {
-        return new Dimension(dimension);
+        return hitBox.getSize();
     }
 
     public Point getPosition() {
-        return new Point(position);
-    }
-
-    public void translate(int dx, int dy) {
-        position.translate(dx, dy);
+        return hitBox.getLocation();
     }
 
     public void setPosition(int x, int y) {
-        position.setLocation(x, y);
+        hitBox.setLocation(x, y);
     }
 
-    public abstract String getNombreIcono();
+    public Rectangle getHitBox() {
+        return hitBox;
+    }
 
-    public String toString(){
-        return "@Entidad:{ position:"+position.toString()+", dimension:" + dimension.toString() + ", nombreIcono:" + getNombreIcono() + " }";
+    public void translate(int dx, int dy) {
+        hitBox.translate(dx, dy);
+    }
+
+    public String toString() {
+        return "@Entidad:{ position:" + getPosition().toString() + ", dimension:" + getDimension().toString() + ", nombreIcono:" + getNombreIcono() + " }";
+    }
+
+    public boolean isEntidadAtravesable() {
+        return entidadAtravesable;
     }
 
     public abstract void actualizar();
+
+    public abstract String getNombreIcono();
+
 }
 

@@ -1,0 +1,62 @@
+package logica.colisiones;
+
+import logica.Entidad;
+import logica.EntidadViva;
+import logica.Nivel;
+
+import java.awt.*;
+import java.util.List;
+
+public class GestorDeColisiones {
+//    private Nivel nivel;
+
+    public GestorDeColisiones(){
+//        this.nivel = nivel;
+    }
+
+//    private List<Entidad> getEntidadesConLasQueChocar(){
+//        //Idealmente aca devolverias solo las entidades visibles para que no itere por todas las entidades del nivel aun las no visibles.
+//        return nivel.getEntidades();
+//    }
+
+    //Devuelve true si es posible que se atraviesen y false si no.
+    public boolean chequearColisionesDeEntidadViva(EntidadViva entidadViva, List<Entidad> entidadesConLasQueChocar) {
+
+        boolean sePuedenAtravesar = true;
+
+        for (Entidad e : entidadesConLasQueChocar){
+
+            if (entidadViva.getHitBox().intersects(e.getHitBox()) && e != entidadViva) {
+                VisitorDeColisiones visitorDeEntidadViva = entidadViva.getVisitorDeColisiones();
+                if (!e.aceptar(visitorDeEntidadViva))
+                    sePuedenAtravesar = false;
+            }
+
+        }
+
+        return sePuedenAtravesar;
+
+    }
+
+    public Rectangle getHitBoxMasCercaDeEntidadChocada(Rectangle oldHitBox, Rectangle newHitBox, Rectangle hitBoxDeEntidadChocada) {
+        //hay que acercar la newHitBox a la oldHitBox hasta que la newHitBox no choque con la hitBoxDeEntidadChocada.
+        //La oldHitBox no deberia chocar con la hitBoxDeEntidadChocada
+        if (!oldHitBox.intersects(hitBoxDeEntidadChocada)){
+            Rectangle posibleHitBox = new Rectangle(newHitBox);
+            int moduloDeVelDeAcercamiento = 2;
+            Point vectorDistancia = new Point(oldHitBox.x - posibleHitBox.x, oldHitBox.y - posibleHitBox.y);
+            double moduloDeDistancia = Math.sqrt( vectorDistancia.x*vectorDistancia.x + vectorDistancia.y* vectorDistancia.y );
+            Point vectorVelDeAcercamiento = new Point( (int)(vectorDistancia.x*moduloDeVelDeAcercamiento/moduloDeDistancia), (int)(vectorDistancia.y*moduloDeVelDeAcercamiento/moduloDeDistancia) );
+
+            int cantPosibleDeIntentos = (int) ((moduloDeDistancia/moduloDeVelDeAcercamiento)*1.1);
+            int cantIntentos = 0;
+            while (posibleHitBox.intersects(hitBoxDeEntidadChocada) && cantIntentos++ < cantPosibleDeIntentos){
+                posibleHitBox.translate(vectorVelDeAcercamiento.x, vectorVelDeAcercamiento.y);
+            }
+            return posibleHitBox;
+        } else {
+            return oldHitBox;
+        }
+    }
+
+}

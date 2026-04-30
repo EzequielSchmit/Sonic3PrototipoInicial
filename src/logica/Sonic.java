@@ -1,5 +1,8 @@
 package logica;
 
+import logica.colisiones.ColisionadorDeSonic;
+import logica.colisiones.VisitorDeColisiones;
+
 import java.awt.*;
 
 public class Sonic extends EntidadViva {
@@ -12,4 +15,13 @@ public class Sonic extends EntidadViva {
         return "sonic.jpg";
     }
 
+    @Override
+    public boolean aceptar(VisitorDeColisiones visitor) {
+        return visitor.chocarCon(this);
+    }
+
+    @Override
+    public VisitorDeColisiones getVisitorDeColisiones() {
+        return new ColisionadorDeSonic(this);
+    }
 }
