@@ -10,9 +10,9 @@ import java.awt.*;
 public abstract class EntidadViva extends Entidad {
 
 
-    final int GRAVITY_ACEL = 2,
+    final int GRAVITY_ACEL = 1,
               RUN_ACEL = 3,
-              JUMP_VEL = 25,
+              JUMP_VEL = 12,
               MAX_VEL_X = 10;
 
     protected AccionDeMovimiento accionX = AccionDeMovimiento.ESTATICO,
@@ -77,7 +77,7 @@ public abstract class EntidadViva extends Entidad {
             }
             default -> {
                 acelY = 0;
-                accionX = AccionDeMovimiento.ESTATICO;
+//                accionX = AccionDeMovimiento.ESTATICO;
             }
         }
 

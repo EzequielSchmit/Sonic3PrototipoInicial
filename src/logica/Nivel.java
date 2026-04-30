@@ -45,9 +45,10 @@ public class Nivel {
 //            Entidad copiaAntesDeActualizar = entidad.clone();
             Rectangle hitBoxAntesDeActualizar = new Rectangle(entidadViva.hitBox);
             entidadViva.actualizar();
-            boolean pudoAtravesarLoQueChoco = gestorDeColisiones.chequearColisionesDeEntidadViva(entidadViva, entidadesConLasQueChocar);
+            Entidad entidadChocada = gestorDeColisiones.getEntidadChocada(entidadViva, entidadesConLasQueChocar);
+            boolean pudoAtravesarLoQueChoco = entidadChocada == null;
             if (!pudoAtravesarLoQueChoco){
-                Rectangle hitBoxDeEntidadChocada = null; //cual es??? como conseguirlo?
+                Rectangle hitBoxDeEntidadChocada = entidadChocada.getHitBox();
                 Rectangle hitBoxMasCercaDeEntidadChocada = gestorDeColisiones.getHitBoxMasCercaDeEntidadChocada(hitBoxAntesDeActualizar, entidadViva.getHitBox(), hitBoxDeEntidadChocada);
                 entidadViva.setPosition(hitBoxMasCercaDeEntidadChocada.x, hitBoxMasCercaDeEntidadChocada.y);
 //                entidadViva.setPosition(hitBoxAntesDeActualizar.x, hitBoxAntesDeActualizar.y);

@@ -2,7 +2,6 @@ package logica.colisiones;
 
 import logica.Entidad;
 import logica.EntidadViva;
-import logica.Nivel;
 
 import java.awt.*;
 import java.util.List;
@@ -19,22 +18,26 @@ public class GestorDeColisiones {
 //        return nivel.getEntidades();
 //    }
 
-    //Devuelve true si es posible que se atraviesen y false si no.
-    public boolean chequearColisionesDeEntidadViva(EntidadViva entidadViva, List<Entidad> entidadesConLasQueChocar) {
+
+    //Devuelve la primera entidad de la lista de entidades, con la que la entidadViva choca
+    public Entidad getEntidadChocada(EntidadViva entidadViva, List<Entidad> entidadesConLasQueChocar) {
 
         boolean sePuedenAtravesar = true;
+        Entidad entidadChocada = null;
 
         for (Entidad e : entidadesConLasQueChocar){
 
             if (entidadViva.getHitBox().intersects(e.getHitBox()) && e != entidadViva) {
                 VisitorDeColisiones visitorDeEntidadViva = entidadViva.getVisitorDeColisiones();
-                if (!e.aceptar(visitorDeEntidadViva))
+                if (!e.aceptar(visitorDeEntidadViva) && sePuedenAtravesar){
+                    entidadChocada = e;
                     sePuedenAtravesar = false;
+                }
             }
 
         }
 
-        return sePuedenAtravesar;
+        return entidadChocada;
 
     }
 

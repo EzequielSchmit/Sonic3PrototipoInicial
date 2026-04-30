@@ -22,6 +22,8 @@ public class ColisionadorDeSonic implements VisitorDeColisiones {
         Point vel = sonic.getVelocity();
         sonic.setVelocity(vel.x, 0);
         sonic.setAccionDeMovimientoEnY(AccionDeMovimiento.ESTATICO);
+        sonic.setAccionDeMovimientoEnX(AccionDeMovimiento.ESTATICO);
+
         return false;
     }
 

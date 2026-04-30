@@ -20,7 +20,7 @@ public class Ventana extends JFrame {
 
         add(renderizador, BorderLayout.CENTER);
 
-        Timer timer = new Timer(20, new ActionListener() {
+        Timer timer = new Timer(50, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 nivel.actualizar();
