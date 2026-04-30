@@ -29,7 +29,7 @@ public abstract class Entidad implements Colisionable {
     }
 
     public void setPosition(int x, int y) {
-        hitBox.setLocation(x, y);
+        hitBox = new Rectangle(new Point(x,y), hitBox.getSize());
     }
 
     public Rectangle getHitBox() {

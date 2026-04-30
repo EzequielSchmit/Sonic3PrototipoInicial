@@ -44,6 +44,7 @@ public abstract class EntidadViva extends Entidad {
     }
 
     public void setAccionDeMovimientoEnX(AccionDeMovimiento accion) {
+
         if (accion == AccionDeMovimiento.ESTATICO && accionY == AccionDeMovimiento.CAIDA)
             return;
         accionX = accion;
@@ -57,6 +58,7 @@ public abstract class EntidadViva extends Entidad {
     }
 
     public void actualizarX(){
+        System.out.println("Timer tick! Accion actual: " + accionX + " | Velocidad: " + velX);
         switch (accionX){
             case IZQUIERDA -> acelX = -RUN_ACEL;
             case DERECHA -> acelX = RUN_ACEL;
@@ -73,22 +75,15 @@ public abstract class EntidadViva extends Entidad {
     @Override
     public void actualizarY() {
 
-        switch (accionY){
-            case SALTO -> {
-                velY = -JUMP_VEL;
-                acelY = GRAVITY_ACEL;
-                accionY = AccionDeMovimiento.CAIDA;
-            }
-            case CAIDA -> {
-                //Habria que chequear si hay piso abajo.
-            }
-            default -> {
-                acelY = 0;
-//                accionX = AccionDeMovimiento.ESTATICO;
-            }
+        if (accionY == AccionDeMovimiento.SALTO) {
+            velY = -JUMP_VEL;
+            accionY = AccionDeMovimiento.CAIDA;
         }
 
+        acelY = GRAVITY_ACEL;
+
         velY += acelY;
+        velY = Math.min(velY, 15);
         translate(0, velY);
     }
 }

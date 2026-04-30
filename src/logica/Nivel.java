@@ -19,10 +19,10 @@ public class Nivel {
 
         //lo siguiente está harcodeado pero deberia cargarse desde un CargadorDeNiveles:
         sonic = new Sonic(new Point(200,200), new Dimension(47,60));
-        Piso piso1 = new Piso(new Point(200, 280));
-        Piso piso2 = new Piso(new Point(300, 260));
-        Piso piso3 = new Piso(new Point(400, 360));
-        Piso piso4 = new Piso(new Point(100, 310));
+        Piso piso1 = new Piso(new Point(100, 280));
+        Piso piso2 = new Piso(new Point(180, 280));
+        Piso piso3 = new Piso(new Point(260, 280));
+        Piso piso4 = new Piso(new Point(340, 280));
 
         addEntidad(sonic);
         addEntidad(piso1);
@@ -40,22 +40,9 @@ public class Nivel {
         for (EntidadViva entidadViva : entidadesVivas){
             entidadesConLasQueChocar.remove(entidadViva);
 
-            entidadViva.actualizarY();
-            Entidad entidadChocadaEnY = gestorDeColisiones.getEntidadChocada(entidadViva, entidadesConLasQueChocar);
-            boolean pudoAtravesarLoQueChoco = entidadChocadaEnY == null;
-            int velY = entidadViva.getVelocity().y;
-            if (!pudoAtravesarLoQueChoco){
-                if (velY > 0) {
-                    entidadViva.setPosition(entidadViva.getPosition().x, entidadChocadaEnY.getPosition().y - entidadViva.getDimension().height);
-                } else if (velY < 0){
-                    entidadViva.setPosition(entidadViva.getPosition().x,entidadChocadaEnY.getPosition().y + entidadChocadaEnY.getDimension().height);
-                }
-                entidadViva.setVelocity(entidadViva.getVelocity().x, 0);
-            }
-
             entidadViva.actualizarX();
             Entidad entidadChocadaEnX = gestorDeColisiones.getEntidadChocada(entidadViva, entidadesConLasQueChocar);
-            pudoAtravesarLoQueChoco = entidadChocadaEnX == null;
+            boolean pudoAtravesarLoQueChoco = entidadChocadaEnX == null;
             int velX = entidadViva.getVelocity().x;
             if (!pudoAtravesarLoQueChoco){
                 if (velX > 0){
@@ -64,6 +51,23 @@ public class Nivel {
                     entidadViva.setPosition(entidadChocadaEnX.getPosition().x + entidadChocadaEnX.getDimension().width, entidadViva.getPosition().y);
                 }
                 entidadViva.setVelocity(0,entidadViva.getVelocity().y);
+            }
+
+            Point posicionAntesDeColisionar = entidadViva.getPosition();
+            entidadViva.actualizarY();
+            Entidad entidadChocadaEnY = gestorDeColisiones.getEntidadChocada(entidadViva, entidadesConLasQueChocar);
+            pudoAtravesarLoQueChoco = entidadChocadaEnY == null;
+            int velY = entidadViva.getVelocity().y;
+            if (!pudoAtravesarLoQueChoco){
+                if (velY > 0) {
+                    entidadViva.setPosition(entidadViva.getPosition().x, entidadChocadaEnY.getPosition().y - entidadViva.getDimension().height);
+                    entidadViva.setAccionDeMovimientoEnY(AccionDeMovimiento.ESTATICO);
+                } else if (velY < 0){
+                    entidadViva.setPosition(entidadViva.getPosition().x,entidadChocadaEnY.getPosition().y + entidadChocadaEnY.getDimension().height);
+                } else {
+                    entidadViva.setPosition(posicionAntesDeColisionar.x, posicionAntesDeColisionar.y);
+                }
+                entidadViva.setVelocity(entidadViva.getVelocity().x, 0);
             }
 
         }

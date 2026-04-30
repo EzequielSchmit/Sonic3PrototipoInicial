@@ -25,6 +25,7 @@ public class Ventana extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 nivel.actualizar();
                 renderizador.actualizarSprites();
+                renderizador.repaint();
             }
         });
 

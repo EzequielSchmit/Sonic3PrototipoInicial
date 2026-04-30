@@ -14,27 +14,39 @@ void main() {
     Ventana ventana = new Ventana(nivel);
     Sonic sonic = nivel.getSonic();
     ventana.addKeyListener(new KeyAdapter() {
-
-        int lastKeyPressed = -1;
+        boolean[] teclas = new boolean[256];
 
         @Override
         public void keyPressed(KeyEvent e) {
-            lastKeyPressed = e.getKeyCode();
-            if (e.getKeyCode() == KeyEvent.VK_A){
-                sonic.setAccionDeMovimientoEnX(AccionDeMovimiento.IZQUIERDA);
-            } else if (e.getKeyCode() == KeyEvent.VK_D){
-                sonic.setAccionDeMovimientoEnX(AccionDeMovimiento.DERECHA);
-            } else if (e.getKeyCode() == KeyEvent.VK_W){
-                //if (sonic.puedeSaltar()) //ya que podria estar cayendo. Revisar donde deberia hacerse este chequeo. Probablemente dentro de Sonic
-                sonic.setAccionDeMovimientoEnY(AccionDeMovimiento.SALTO);
+            if (e.getKeyCode() < 256) {
+                teclas[e.getKeyCode()] = true; // Encendemos el interruptor de esa tecla
             }
+            actualizarMovimiento();
         }
 
         @Override
         public void keyReleased(KeyEvent e) {
-            //para evitar bug de apretar multiples teclas a la vez y ejecutar cuando se suelta una tecla que no es la ultima que se apretó.
-            if (e.getKeyCode() == lastKeyPressed){
+            if (e.getKeyCode() < 256) {
+                teclas[e.getKeyCode()] = false; // Apagamos el interruptor
+            }
+            actualizarMovimiento();
+        }
+
+        // Este método centraliza la lógica y soluciona todos los tirones
+        private void actualizarMovimiento() {
+            // Movimiento Horizontal
+            if (teclas[KeyEvent.VK_A] && !teclas[KeyEvent.VK_D]) {
+                sonic.setAccionDeMovimientoEnX(AccionDeMovimiento.IZQUIERDA);
+            } else if (teclas[KeyEvent.VK_D] && !teclas[KeyEvent.VK_A]) {
+                sonic.setAccionDeMovimientoEnX(AccionDeMovimiento.DERECHA);
+            } else {
+                // Solo se queda quieto si no aprieto ninguna, o si aprieto las dos a la vez
                 sonic.setAccionDeMovimientoEnX(AccionDeMovimiento.ESTATICO);
+            }
+
+            // Movimiento Vertical (Salto)
+            if (teclas[KeyEvent.VK_W]) {
+                sonic.setAccionDeMovimientoEnY(AccionDeMovimiento.SALTO);
             }
         }
     });
