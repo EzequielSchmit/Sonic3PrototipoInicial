@@ -15,16 +15,22 @@ public class ColisionadorDeSonic implements VisitorDeColisiones {
     }
 
     @Override
-    public boolean chocarCon(Sonic s) { return true; }
+    public boolean chocarCon(Sonic s) { return false; }
 
     @Override
     public boolean chocarCon(Piso p) {
-        Point vel = sonic.getVelocity();
-        sonic.setVelocity(vel.x, 0);
-        sonic.setAccionDeMovimientoEnY(AccionDeMovimiento.ESTATICO);
+//        Point vel = sonic.getVelocity();
+//        sonic.setVelocity(vel.x, 0);
+//        sonic.setAccionDeMovimientoEnY(AccionDeMovimiento.ESTATICO);
         sonic.setAccionDeMovimientoEnX(AccionDeMovimiento.ESTATICO);
 
         return false;
     }
+
+    /*
+    chocarCon(PowerUp p){
+        sonic.aplicar(p);
+    }
+    * */
 
 }

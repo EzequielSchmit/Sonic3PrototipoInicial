@@ -19,7 +19,12 @@ public class GestorDeColisiones {
 //    }
 
 
-    //Devuelve la primera entidad de la lista de entidades, con la que la entidadViva choca
+    //Esto tendria que devolver una lista de entidades con las que colisiona, probablemente deberia devolver dos listas,
+    //una de entidades que puede atravesar (ejemplo anillos) y otra lista de entidades "duras" como el piso. O solo las
+    //que no puede atravesar.
+    /**
+     * Devuelve la primera entidad de la lista de entidades que entidadViva choca
+     */
     public Entidad getEntidadChocada(EntidadViva entidadViva, List<Entidad> entidadesConLasQueChocar) {
 
         boolean sePuedenAtravesar = true;

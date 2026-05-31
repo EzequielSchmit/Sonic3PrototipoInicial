@@ -10,9 +10,9 @@ import java.awt.*;
 public abstract class EntidadViva extends Entidad {
 
 
-    final int GRAVITY_ACEL = 1,
-              RUN_ACEL = 3,
-              JUMP_VEL = 12,
+    final int GRAVITY_ACEL = 2,
+              RUN_ACEL = 4,
+              JUMP_VEL = 19,
               MAX_VEL_X = 10;
 
     protected AccionDeMovimiento accionX = AccionDeMovimiento.ESTATICO,
@@ -20,7 +20,7 @@ public abstract class EntidadViva extends Entidad {
 
     protected int acelX = 0, acelY = 0;
     protected int velX = 0, velY = 0;
-
+    protected double friccionPorc = 0.15;
     protected EntidadViva(Point position, Dimension dimension){
         super(position, dimension, true);
     }
@@ -43,11 +43,19 @@ public abstract class EntidadViva extends Entidad {
         this.acelY = acelY;
     }
 
+    public AccionDeMovimiento getAccionX(){
+        return accionX;
+    }
+
     public void setAccionDeMovimientoEnX(AccionDeMovimiento accion) {
 
         if (accion == AccionDeMovimiento.ESTATICO && accionY == AccionDeMovimiento.CAIDA)
             return;
         accionX = accion;
+    }
+
+    public AccionDeMovimiento getAccionY(){
+        return accionY;
     }
 
     public void setAccionDeMovimientoEnY(AccionDeMovimiento accion) {
@@ -58,17 +66,25 @@ public abstract class EntidadViva extends Entidad {
     }
 
     public void actualizarX(){
-        System.out.println("Timer tick! Accion actual: " + accionX + " | Velocidad: " + velX);
         switch (accionX){
             case IZQUIERDA -> acelX = -RUN_ACEL;
             case DERECHA -> acelX = RUN_ACEL;
-            default -> {
+            case ESTATICO -> {
                 acelX = 0;
-                velX = 0;
+//                velX = 0;
             }
+            default -> {}
         }
-
-        velX = acelX > 0 ? Math.min(velX + acelX, MAX_VEL_X) : Math.max(velX + acelX, -MAX_VEL_X);
+        if (acelX != 0){
+//            velX = acelX > 0 ? Math.min(velX + acelX, MAX_VEL_X) : Math.max(velX + acelX, -MAX_VEL_X);
+            velX += acelX;
+            if (Math.abs(velX) > MAX_VEL_X){
+                velX = acelX < 0 ? -MAX_VEL_X : MAX_VEL_X;
+            }
+        } else {
+            velX = (int)(velX*(1-friccionPorc));
+            velX = Math.abs(velX) < 2 ? 0 : velX;
+        }
         translate(velX, 0);
     }
 
